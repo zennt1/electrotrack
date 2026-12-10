@@ -1,0 +1,24 @@
+
+# Private credentials and configuration
+.env
+.env.*
+!.env.example
+config/local.php
+config/mail.local.php
+config/database.php
+config/mail.php
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+cache/
+
+# Database backups and local data
+database/backups/
+*.sql
+*.sql.zip
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+ElectroTrack customer order approval workflow
+
+- New customer portal orders are saved as Pending and create admin/sales notifications.
+- Admin or sales staff can Approve or Reject pending orders from Order Requests.
+- Approval is handled in a database transaction: the system locks the order and product/serial rows, checks current availability, records a posted sale transaction, creates transaction items and stock movement records, and deducts quantity-tracked stock.
+- For serialized products, approval assigns available serial-number records, marks them sold, and records serial movements.
+- The order is marked approved and inventory_deducted is set only after all inventory and transaction writes succeed. Repeated approval is blocked.
+- Rejection records the reviewing staff member, time, and optional reason; it does not change inventory.
+- Customers receive an in-portal notification and can see approval/rejection details in Order Status. Approved orders also appear in the existing transaction-based purchase history.
+- The schema migration adds the approval audit fields and the rejected order status automatically when the app connects to MySQL.
+
+Important: Back up the database before deploying. Test with a staging database first. SMTP delivery is separate from in-app notifications and depends on the mail settings in config/mail.php.

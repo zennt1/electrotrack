@@ -1,0 +1,14 @@
+ElectroTrack product source and history update
+
+Changes:
+- Removed the Procurement navigation item from the main sidebar.
+- Added a Source column to the Products catalog, showing the most recent recorded purchase source for each product.
+- Added a Product History icon column immediately before the delete action.
+- The Product History modal displays purchase/source records (date, source, contact, reference, quantity, received quantity, unit cost, recorder) and stock movement history (date, type, quantity change, before/after stock, recorder, notes).
+- Existing purchase_records and stock_movements are retained; no historical records are deleted.
+- The separate purchases page/data route remains in the project for compatibility and audit access, but is no longer linked from the navigation.
+
+Installation:
+1. Back up the current project and database.
+2. Replace the project files with this archive.
+3. No new database migration is required; this update reads existing purchase_records and stock_movements created by the previous version.

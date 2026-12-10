@@ -1,0 +1,18 @@
+ElectroTrack update notes
+
+Changes in this update:
+- Sidebar reorganized: Dashboard, Products, Procurement, Customers, Sales & Transactions, Stock Movements, Reports; account administration remains under Preferences.
+- Product area tabs now contain only Product Catalog, Inventory, and Receive Product. Customers is a separate workspace page.
+- Product catalog shows a Low stock indicator when current stock is at or below minimum stock.
+- Product deletion uses confirmation dialogs. Products with serial numbers, transaction history, stock movements, open receiving sessions, or remaining quantity stock are protected from deletion. Bulk deletion follows the same safeguards.
+- Purchase Records now track received_quantity. Procurement has a Receive items action with Pending, Partially received, and Fully received statuses.
+- Receiving from a purchase record updates stock and creates stock movement history. Serialized products require exactly one unique serial number per unit received; quantity-tracked products update stock_quantity.
+- Standalone Receive Product remains available for stock not linked to a purchase record. For purchased items, use Procurement > Receive items to avoid duplicate stock entry.
+
+Database:
+- On application startup, includes/schema.php adds purchase_records.received_quantity and updated_at if missing. No manual destructive migration is required.
+- Back up the database and project files before deployment.
+
+Validation performed:
+- PHP syntax lint across all PHP files.
+- ZIP integrity test.

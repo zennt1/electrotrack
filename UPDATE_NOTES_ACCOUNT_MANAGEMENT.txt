@@ -1,0 +1,17 @@
+ElectroTrack account-management update
+
+Changes in this update:
+- Login page uses the concise "Create account" label (customer self-registration).
+- Customer self-registration remains public and creates the customer record plus its portal login.
+- Registration now checks usernames against both staff/admin users and customer portal accounts to prevent shared-login collisions.
+- The former Admin > Portal Accounts endpoint redirects to the unified User management page; it no longer creates portal accounts.
+- User management now lists staff and administrator accounts together and separately lists customer records with their portal-login status.
+- Admins can remove a customer's portal login without deleting the customer record or purchase/order history.
+- Staff account creation remains available to admins; customer portal accounts are created by customers themselves.
+- Existing email OTP password-reset flow for customer and staff/admin accounts is retained.
+
+Deployment notes:
+- Back up the current application folder and MySQL database before replacing files.
+- Extract this archive over a copy of the existing ElectroTrack project.
+- Test customer registration, sign-in, forgot-password OTP, and User management on a local/staging database before production deployment.
+- This package has been checked with PHP syntax linting. Live MySQL and SMTP delivery tests require the deployment environment's database and mail configuration.

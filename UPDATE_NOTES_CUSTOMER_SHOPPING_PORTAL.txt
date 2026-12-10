@@ -1,0 +1,23 @@
+ElectroTrack Customer Shopping Portal Update
+
+Included:
+- Customer self-registration from the main sign-in page. New self-registered accounts are linked to a customer record and receive customer portal access only.
+- Customer dashboard product catalog with available stock and Buy Product modal.
+- Order requests save a snapshot of the customer's registered name, contact number, email, and delivery address.
+- Customers can see their submitted order requests and current statuses on their dashboard.
+- Admin and Sales users can review requests at Sales & Inventory Activity > Customer orders and update order status.
+- Customer profile photo upload and admin/staff profile photo upload. Photos appear in the relevant dashboard header.
+- Customer profile no longer offers edits to customer contact details; it offers profile photo and account security settings.
+- Security question setup and password change requiring the saved answer. Answers are stored using PHP password_hash. Six questions are available.
+- Customer header now shows the customer's name and Sign out below it; the redundant Customer portal label and top navigation Sign out link are removed.
+
+Database:
+- New columns and customer_orders/customer_order_items tables are created by the existing retryable schema migration when the application connects. No manual SQL import is required for this update.
+- Existing customer and transaction history is retained.
+
+Important workflow notes:
+- A customer Buy Product submission creates a pending order request; it does not immediately deduct inventory or create a posted sale. Staff should review the request, contact the customer, and process the sale using the existing sales workflow. The customer order status is a request-tracking status.
+- Product images are not included because the current products table has no product-image field. Cards use a neutral electronics icon placeholder.
+- Configure normal PHP upload limits and ensure electrotrack/uploads/profiles is writable by the web server. Uploads are limited to JPG, PNG, or WEBP and 2 MB; .htaccess denies PHP execution in that folder on Apache.
+- Security questions are weaker than email OTP or multi-factor authentication. Customer email OTP password recovery remains available through the existing forgot-password flow only if mail is configured for the account type supported by that flow.
+- Back up the project and database before deployment. A live database/browser integration test was not possible in this build environment.

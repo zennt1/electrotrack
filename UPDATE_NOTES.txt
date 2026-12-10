@@ -1,0 +1,17 @@
+ElectroTrack update notes
+
+Changes in this package:
+- Products > Add product now opens a Bootstrap modal dialog.
+- Supplier directory and supplier-facing portal pages are removed from normal navigation; old supplier URLs redirect safely.
+- Portal account management is customer-only.
+- Receiving no longer asks for an external supplier; new stock receipts are recorded with supplier_id = NULL.
+- Existing supplier tables and historical supplier references are intentionally retained for database compatibility and audit history.
+
+No database migration is required for these UI/workflow changes. Upload/replace the project files using your usual deployment backup process.
+
+December 10, 2026 update:
+- Added Product Sources & Purchase Records for tracking manufacturers, wholesalers, importers, purchase references, quantities, and unit costs.
+- Purchase records are a procurement log only; use Receive Product separately when physical inventory arrives to avoid double-counting stock.
+- Added customer portal account editing (username and optional password reset) and deletion.
+- Added customer email messaging from Portal Accounts. SMTP must be configured in config/mail.php; messages are logged after successful sending.
+- Added retryable database setup for purchase_records and customer_messages. Existing records and supplier-linked historical tables are not deleted.

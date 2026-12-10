@@ -1,0 +1,25 @@
+ElectroTrack Customer Ordering Portal
+
+The current project already includes the requested two-interface workflow:
+
+ADMIN / STAFF DASHBOARD
+- Manage products and inventory.
+- Receive products and track serial numbers.
+- Manage customer records.
+- Review customer-submitted orders from Sales & Inventory Activity > Customer orders.
+- Approve, process, complete, or cancel customer order requests.
+- Process sales and payments through the existing sales workflow.
+- Generate reports.
+
+CUSTOMER ORDERING PORTAL
+- Customer self-registration and sign-in.
+- Browse available electronics with prices and stock availability.
+- Buy Product opens an order modal.
+- Customer name, contact, email, and delivery address are taken from the registered customer record.
+- Submit order requests and view their statuses.
+- View purchase history and invoices.
+- Upload a profile photo and change password after answering the saved security question.
+
+This update explicitly labels the customer dashboard as "Customer Ordering Portal" in its page title and dashboard section heading. Existing modules, database schema, and order workflow are retained.
+
+Order requests remain pending until staff review them. They do not deduct inventory or create a posted sale at submission time. Staff must process the approved order through the existing sales workflow.

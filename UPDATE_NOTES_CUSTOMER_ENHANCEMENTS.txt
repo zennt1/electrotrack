@@ -1,0 +1,17 @@
+ElectroTrack customer portal enhancements
+
+- Customer order conversations remain bidirectional. Customer messages are inserted into customer_order_messages and create staff notifications for admin/sales users.
+- The admin notification badge now refreshes every 20 seconds while a page is open.
+- Admin order rows now have an Update Status control beside Open Conversation; changing status continues to notify the customer portal.
+- Customer purchase history now lists portal order requests/statuses as well as posted sale transactions/invoices.
+- Added products.image_path schema migration and six supplied WebP images under uploads/products/. Existing product rows are matched by exact product_name or model.
+
+Image mapping names:
+HP 24-cb1000 -> uploads/products/hp-24-cb1000.webp
+Dell OptiPlex 3000 -> uploads/products/dell-optiplex-3000.webp
+Acer A515-57 -> uploads/products/acer-a515-57.webp
+ASUS X1504ZA -> uploads/products/asus-x1504za.webp
+HP 15s-fq5000 -> uploads/products/hp-15s-fq5000.webp
+Lenovo IdeaPad 3 15 -> uploads/products/lenovo-ideapad-3-15.webp
+
+If a corresponding product row is not already in the products table, its image is safely left unmapped; add or rename that product in the existing Products screen using the matching name/model and the schema migration can be run again. No price, stock, or inventory records are created or changed by this image mapping.

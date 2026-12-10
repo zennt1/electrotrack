@@ -1,0 +1,15 @@
+ElectroTrack - Order Requests and Order Status Messaging
+
+Changes:
+- Added a separate Order Requests admin/staff feature in the sidebar.
+- Renamed the customer-facing order request area to Order Status and moved it to its own customer portal page.
+- Customers can view their order status and message staff for each order.
+- Admin/sales staff can review requests, update status, and reply in the same order conversation.
+- Added customer_order_messages table through the automatic schema migration.
+- Messages are tied to an order and access is checked against the signed-in customer or staff role.
+
+Install:
+1. Back up the project and database.
+2. Replace project files.
+3. Visit the app; config/database.php runs ensure_schema() and creates the new messaging table.
+4. Test with one customer account and one admin/sales account.
